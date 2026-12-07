@@ -1,5 +1,7 @@
 # GeoTaskPro
 
+[![Android CI](https://github.com/abdullah-alam-dev/GeoTaskPro/actions/workflows/android.yml/badge.svg)](https://github.com/abdullah-alam-dev/GeoTaskPro/actions/workflows/android.yml)
+
 An Android app for location-based task reminders. Pin tasks on a Google Map, and get a notification when you come within 2.5 km of a task you haven't finished.
 
 ## Features
@@ -12,6 +14,12 @@ An Android app for location-based task reminders. Pin tasks on a Google Map, and
 ## Tech stack
 Kotlin, AndroidX, Material Components, Room, LiveData/ViewModel, Coroutines, Google Maps SDK, Fused Location Provider.
 minSdk 24, targetSdk/compileSdk 34.
+
+## Testing
+The reminder-radius logic (`ReminderPolicy`) is covered by JVM unit tests:
+```
+./gradlew testDebugUnitTest
+```
 
 ## Setup
 1. Clone the repo and open it in Android Studio, or build from the command line.

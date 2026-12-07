@@ -23,4 +23,15 @@
         android:layout_height="match_parent"
         android:paddingVertical="8dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+    <TextView
+        android:id="@+id/tvEmpty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="32dp"
+        android:text="No tasks yet.\nLong-press anywhere on the map to add one."
+        android:textColor="@color/text_secondary"
+        android:textSize="15sp"
+        android:visibility="gone"/>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
