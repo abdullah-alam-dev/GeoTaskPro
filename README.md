@@ -1,3 +1,7 @@
+<p align="center"><a href="https://github.com/abdullah-alam-dev/GeoTaskPro/releases/latest"><img src="docs/assets/card.svg" width="100%" alt="GeoTaskPro — download the APK"/></a></p>
+
+<p align="center"><a href="https://github.com/abdullah-alam-dev/GeoTaskPro/releases/latest"><img src="https://img.shields.io/badge/%F0%9F%93%B2_Download_the_APK_%E2%80%94_v1.0.0-1d6b5a?style=for-the-badge" alt="Download the APK"/></a></p>
+
 <div align="center">
 
 <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" width="110" alt="GeoTaskPro logo"/>
