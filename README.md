@@ -19,6 +19,8 @@ Pin a task to any place on the map. GeoTaskPro tracks your location in the backg
   <img src="https://img.shields.io/badge/⬇%20Download%20APK-Latest%20Release-1a237e?style=for-the-badge" alt="Download APK"/>
 </a>
 
+### 🔗 Live link: [**Download GeoTaskPro APK**](https://github.com/abdullah-alam-dev/GeoTaskPro/releases/latest)
+
 </div>
 
 ---
