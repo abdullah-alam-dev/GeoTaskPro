@@ -2,6 +2,8 @@ package com.example.geotaskpro.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
+import android.widget.TextView
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.Toast
@@ -34,8 +36,10 @@ class TaskListActivity : AppCompatActivity() {
         }
         recyclerView.adapter = adapter
 
+        val tvEmpty = findViewById<TextView>(R.id.tvEmpty)
         taskViewModel.allTasks.observe(this) { tasks ->
             adapter.updateData(tasks)
+            tvEmpty.visibility = if (tasks.isEmpty()) View.VISIBLE else View.GONE
         }
 
         setupSwipeToDelete()
@@ -118,7 +122,9 @@ class TaskListActivity : AppCompatActivity() {
             ): Boolean = false
 
             override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
-                val task = adapter.getTaskAt(viewHolder.adapterPosition)
+                val position = viewHolder.bindingAdapterPosition
+                if (position == RecyclerView.NO_POSITION) return
+                val task = adapter.getTaskAt(position)
                 taskViewModel.delete(task)
                 Toast.makeText(this@TaskListActivity, "Task deleted", Toast.LENGTH_SHORT).show()
             }

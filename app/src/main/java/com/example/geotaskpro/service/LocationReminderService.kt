@@ -32,6 +32,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
 class LocationReminderService : Service() {
 
@@ -42,8 +43,9 @@ class LocationReminderService : Service() {
     private val CHANNEL_ID = "TASK_CHANNEL_SERVICE"
     private val NOTIFICATION_ID = 888
 
-    // Tasks already notified; re-armed once the user moves far away again
-    private val notifiedTaskIds = mutableSetOf<Int>()
+    // Tasks already notified; re-armed once the user moves far away again.
+    // Thread-safe because location checks run concurrently on Dispatchers.IO.
+    private val notifiedTaskIds: MutableSet<Int> = ConcurrentHashMap.newKeySet()
 
     override fun onCreate() {
         super.onCreate()
@@ -51,11 +53,29 @@ class LocationReminderService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // A location foreground service must not start without location permission
+        // (e.g. if the user revoked it and the system restarts this sticky service).
+        if (!hasLocationPermission()) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
         createNotificationChannel()
-        startForegroundServiceNotification()
+        try {
+            startForegroundServiceNotification()
+        } catch (e: Exception) {
+            Log.e("LocationService", "Unable to start foreground service: ${e.message}")
+            stopSelf()
+            return START_NOT_STICKY
+        }
         startLocationUpdates()
         return START_STICKY
     }
+
+    private fun hasLocationPermission(): Boolean =
+        ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) ==
+                PackageManager.PERMISSION_GRANTED ||
+                ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) ==
+                PackageManager.PERMISSION_GRANTED
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -94,11 +114,9 @@ class LocationReminderService : Service() {
     }
 
     private fun startLocationUpdates() {
-        if (ActivityCompat.checkSelfPermission(
-                this,
-                Manifest.permission.ACCESS_FINE_LOCATION
-            ) != PackageManager.PERMISSION_GRANTED
-        ) return
+        if (!hasLocationPermission()) return
+        // Avoid registering duplicate callbacks if the service is started again
+        if (::locationCallback.isInitialized) return
 
         val request = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 10000L)
             .setMinUpdateDistanceMeters(5f)
@@ -110,7 +128,12 @@ class LocationReminderService : Service() {
             }
         }
 
-        fusedLocationClient.requestLocationUpdates(request, locationCallback, Looper.getMainLooper())
+        try {
+            fusedLocationClient.requestLocationUpdates(request, locationCallback, Looper.getMainLooper())
+        } catch (e: SecurityException) {
+            Log.e("LocationService", "Location permission missing: ${e.message}")
+            stopSelf()
+        }
     }
 
     private fun checkNearbyTasks(currentLocation: Location) {
@@ -126,21 +149,24 @@ class LocationReminderService : Service() {
                     }
                     val distance = currentLocation.distanceTo(taskLocation).toInt()
 
-                    if (distance <= 2500 && !notifiedTaskIds.contains(task.id)) {
-                        notifiedTaskIds.add(task.id)
-                        withContext(Dispatchers.Main) {
-                            NotificationHelper.showNotification(
-                                applicationContext,
-                                "Task Reminder",
-                                "Your pending task is about ${distance}m away",
-                                task.latitude,
-                                task.longitude,
-                                task.title,
-                                task.description
-                            )
+                    when (ReminderPolicy.evaluate(distance, task.id in notifiedTaskIds)) {
+                        ReminderPolicy.Action.NOTIFY -> {
+                            // add() returns false if another check already claimed this task
+                            if (!notifiedTaskIds.add(task.id)) continue
+                            withContext(Dispatchers.Main) {
+                                NotificationHelper.showNotification(
+                                    applicationContext,
+                                    "Task Reminder",
+                                    "Your pending task is about ${distance}m away",
+                                    task.latitude,
+                                    task.longitude,
+                                    task.title,
+                                    task.description
+                                )
+                            }
                         }
-                    } else if (distance > 3000) {
-                        notifiedTaskIds.remove(task.id)
+                        ReminderPolicy.Action.RESET -> notifiedTaskIds.remove(task.id)
+                        ReminderPolicy.Action.NONE -> Unit
                     }
                 }
             } catch (e: Exception) {

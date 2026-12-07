@@ -63,7 +63,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
 
         searchView = findViewById(R.id.searchView)
         searchView.setIconifiedByDefault(false)
-        searchView.queryHint = ""
+        searchView.queryHint = "Search a place"
 
         btnTasks = findViewById(R.id.btnTasks)
         tvInstruction = findViewById(R.id.tvInstruction)
@@ -78,7 +78,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         mapFragment.getMapAsync(this)
 
         setupSearch()
-        observeTasks()
+        // Task observation starts in onMapReady(), once markers can be drawn.
         checkAndRequestPermissions()
     }
 
@@ -197,6 +197,8 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
             tvInstruction.visibility = View.GONE
             showTaskDialog(latLng)
         }
+
+        observeTasks()
     }
 
     private fun checkAndRequestPermissions() {
@@ -241,8 +243,20 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == 101 && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
+        if (requestCode != 101) return
+        val locationGranted = permissions.indices.any { i ->
+            (permissions[i] == Manifest.permission.ACCESS_FINE_LOCATION ||
+                    permissions[i] == Manifest.permission.ACCESS_COARSE_LOCATION) &&
+                    grantResults[i] == PackageManager.PERMISSION_GRANTED
+        }
+        if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
             startLocationServiceSafely()
+        } else if (locationGranted) {
+            // Location granted but e.g. notifications denied: reminders still run, just silently
+            startLocationServiceSafely()
+            Toast.makeText(this, "Enable notifications to receive task reminders", Toast.LENGTH_LONG).show()
+        } else {
+            Toast.makeText(this, "Location permission is required for nearby task reminders", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -266,16 +280,20 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
                 val geocoder = Geocoder(this@MainActivity, Locale.getDefault())
                 @Suppress("DEPRECATION")
                 val addresses = geocoder.getFromLocationName("$query, Pakistan", 1)
-                if (!addresses.isNullOrEmpty()) {
-                    val addr = addresses[0]
-                    withContext(Dispatchers.Main) {
+                withContext(Dispatchers.Main) {
+                    if (!addresses.isNullOrEmpty() && ::googleMap.isInitialized) {
+                        val addr = addresses[0]
                         googleMap.animateCamera(
                             CameraUpdateFactory.newLatLngZoom(LatLng(addr.latitude, addr.longitude), 16f)
                         )
+                    } else {
+                        Toast.makeText(this@MainActivity, "Location not found", Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (e: Exception) {
-                // Ignore geocoder failures
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(this@MainActivity, "Search unavailable. Check your connection.", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
