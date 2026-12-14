@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img"><style>text{font-family:Verdana,Geneva,sans-serif}
+@keyframes pulse{0%{opacity:.9;transform:scale(.35)}70%{opacity:0}100%{opacity:0;transform:scale(1)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes sweep{0%{transform:translateX(-350px) skewX(-18deg)}100%{transform:translateX(1400px) skewX(-18deg)}}
+.ring{transform-origin:center;transform-box:fill-box;animation:pulse 2.6s ease-out infinite}
+.blink{animation:blink 1.6s ease-in-out infinite}
+.floaty{animation:floaty 4s ease-in-out infinite}
+.flow{stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+
+@keyframes travel{0%{offset-distance:0%}100%{offset-distance:100%}}
+@keyframes band{0%,100%{opacity:.35}50%{opacity:1}}
+.band{animation:band 3s ease-in-out infinite}
+</style>
+<rect width="1200" height="300" rx="24" fill="#081713"/>
+<text x="60" y="58" font-size="27" font-weight="bold" fill="#f4fff9">🔁 HYSTERESIS: TWO RADII, ZERO SPAM</text>
+<text x="60" y="90" font-size="17" fill="#a9c8ba">Cross in and it notifies once. It only re-arms after you truly leave — no boundary buzzing.</text>
+<rect x="80" y="150" width="1040" height="54" rx="27" fill="#123528"/>
+<rect x="80" y="150" width="520" height="54" rx="27" fill="#3ddc97" class="band"/>
+<rect x="600" y="150" width="190" height="54" fill="#ffd166" class="band" style="animation-delay:1s"/>
+<text x="340" y="185" text-anchor="middle" font-size="19" font-weight="bold" fill="#062015">🔔 NOTIFY ≤ 2,500 m</text>
+<text x="695" y="185" text-anchor="middle" font-size="17" font-weight="bold" fill="#3a2a00">quiet zone</text>
+<text x="955" y="185" text-anchor="middle" font-size="19" font-weight="bold" fill="#dff7ec">RE-ARM &gt; 3,000 m</text>
+<circle r="16" fill="#4cc9f0" stroke="#fff" stroke-width="4"><animateMotion dur="7s" repeatCount="indefinite" path="M1060 248 L140 248 L1060 248"/></circle>
+<text x="80" y="278" font-size="15" fill="#7fa895">nearer ← distance to your pinned task → farther</text></svg>
