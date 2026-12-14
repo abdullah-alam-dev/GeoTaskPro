@@ -45,6 +45,10 @@ the moment you come within **2.5 km** of something you meant to do there.
 
 ---
 
+<div align="center">
+<img src="docs/readme/geofence.svg" alt="Animated geofence: pin drops, notify ring at 2,500 metres, re-arm ring beyond 3,000 metres, location dot arrives and the reminder bell pops" width="100%">
+</div>
+
 ## 🚀 Your first 60 seconds
 
 1. **Install** — download [`GeoTaskPro-v1.0.0.apk`](https://github.com/abdullah-alam-dev/GeoTaskPro/releases/latest) and open it on an Android 7.0+ (API 24+) phone. Allow “install unknown apps” for your browser/file manager if Android asks.
@@ -73,6 +77,10 @@ No account. No sign-up. No server. Your tasks never leave the phone.
 | 🛡️ | **Android 14-ready** | `foregroundServiceType="location"`, runtime permission handling for API 33/34, and graceful degradation when permissions are denied or revoked |
 
 ---
+
+<div align="center">
+<img src="docs/readme/hysteresis.svg" alt="Animated hysteresis diagram: notify at or under 2,500 metres, quiet zone, re-arm beyond 3,000 metres" width="100%">
+</div>
 
 ## 🧠 How it works
 
@@ -239,6 +247,10 @@ The one piece of logic that *must* be right — when to remind, when to stay sil
 **6 tests, every branch of the rule.** They run on every push and pull request via [GitHub Actions](https://github.com/abdullah-alam-dev/GeoTaskPro/actions/workflows/android.yml), which then builds the APK and uploads it as an artifact. There are no instrumentation/UI tests yet — that's on the [roadmap](#-roadmap), stated plainly rather than hidden.
 
 ---
+
+<div align="center">
+<img src="docs/readme/divider.svg" alt="Animated route divider: your to-do list, pinned to the planet" width="100%">
+</div>
 
 ## 🚧 Honest limitations
 
