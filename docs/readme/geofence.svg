@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img"><style>text{font-family:Verdana,Geneva,sans-serif}
+@keyframes pulse{0%{opacity:.9;transform:scale(.35)}70%{opacity:0}100%{opacity:0;transform:scale(1)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes sweep{0%{transform:translateX(-350px) skewX(-18deg)}100%{transform:translateX(1400px) skewX(-18deg)}}
+.ring{transform-origin:center;transform-box:fill-box;animation:pulse 2.6s ease-out infinite}
+.blink{animation:blink 1.6s ease-in-out infinite}
+.floaty{animation:floaty 4s ease-in-out infinite}
+.flow{stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+
+@keyframes drop{0%{transform:translateY(-190px)}55%{transform:translateY(0)}70%{transform:translateY(-26px)}85%{transform:translateY(0)}100%{transform:translateY(0)}}
+.pin{animation:drop 3.2s ease-in-out infinite}
+@keyframes pop{0%,55%{opacity:0;transform:scale(.7) translateY(14px)}68%,92%{opacity:1;transform:scale(1) translateY(0)}100%{opacity:0}}
+.pop{transform-origin:880px 110px;animation:pop 6s ease-in-out infinite}
+@keyframes bell{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(16deg)}74%{transform:rotate(-14deg)}82%{transform:rotate(8deg)}}
+.bell{transform-origin:838px 92px;animation:bell 6s ease-in-out infinite}
+</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071510"/><stop offset="1" stop-color="#0b2436"/></linearGradient></defs>
+<rect width="1200" height="420" rx="24" fill="url(#bg)"/><path d="M-60 420 L180 0" stroke="#1e3a34" stroke-width="14"/><path d="M90 420 L330 0" stroke="#1e3a34" stroke-width="7"/><path d="M240 420 L480 0" stroke="#1e3a34" stroke-width="7"/><path d="M390 420 L630 0" stroke="#1e3a34" stroke-width="14"/><path d="M540 420 L780 0" stroke="#1e3a34" stroke-width="7"/><path d="M690 420 L930 0" stroke="#1e3a34" stroke-width="7"/><path d="M840 420 L1080 0" stroke="#1e3a34" stroke-width="14"/><path d="M990 420 L1230 0" stroke="#1e3a34" stroke-width="7"/><path d="M1140 420 L1380 0" stroke="#1e3a34" stroke-width="7"/><path d="M0 20 Q600 -30 1200 50" stroke="#1e3a34" stroke-width="8" fill="none"/><path d="M0 115 Q600 65 1200 145" stroke="#1e3a34" stroke-width="8" fill="none"/><path d="M0 210 Q600 160 1200 240" stroke="#1e3a34" stroke-width="8" fill="none"/><path d="M0 305 Q600 255 1200 335" stroke="#1e3a34" stroke-width="8" fill="none"/><path d="M0 400 Q600 350 1200 430" stroke="#1e3a34" stroke-width="8" fill="none"/>
+<circle cx="600" cy="215" r="150" fill="#3ddc97" opacity=".08"/>
+<circle cx="600" cy="215" r="150" fill="none" stroke="#3ddc97" stroke-width="3" stroke-dasharray="10 8" class="flow"/>
+<circle cx="600" cy="215" r="105" fill="none" stroke="#ffd166" stroke-width="3" class="ring"/>
+<circle cx="600" cy="215" r="105" fill="none" stroke="#ffd166" stroke-width="2" class="ring" style="animation-delay:1.3s"/>
+<text x="600" y="52" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffd166">re-arm &gt; 3,000 m</text>
+<text x="600" y="392" text-anchor="middle" font-size="18" font-weight="bold" fill="#3ddc97">notify ≤ 2,500 m</text>
+<path id="route" d="M90 360 Q300 300 420 300 T600 215" fill="none" stroke="#4cc9f0" stroke-width="4" class="flow"/>
+<circle r="13" fill="#4cc9f0" stroke="#fff" stroke-width="4"><animateMotion dur="6s" repeatCount="indefinite" path="M90 360 Q300 300 420 300 T600 215"/></circle>
+<g class="pin"><path d="M600 118 C560 118 538 150 538 182 C538 228 600 292 600 292 C600 292 662 228 662 182 C662 150 640 118 600 118Z" fill="#ff5d73" stroke="#fff" stroke-width="4"/><circle cx="600" cy="180" r="25" fill="#fff"/><text x="600" y="190" text-anchor="middle" font-size="26">📌</text></g>
+<ellipse cx="600" cy="296" rx="52" ry="10" fill="#000" opacity=".35"/>
+<g class="pop"><rect x="800" y="56" width="340" height="104" rx="18" fill="#10241e" stroke="#3ddc97" stroke-width="2"/>
+<text x="838" y="104" font-size="34" class="bell">🔔</text>
+<text x="884" y="96" font-size="20" font-weight="bold" fill="#f4fff9">Task Reminder</text>
+<text x="884" y="126" font-size="16" fill="#b9d8ca">“Pick up prescription” · 1,840 m</text></g>
+<text x="56" y="70" font-size="32" font-weight="bold" fill="#f4fff9">📍 PIN IT. FORGET IT.</text>
+<text x="56" y="104" font-size="18" fill="#a9c8ba">GeoTaskPro taps your shoulder when you arrive.</text></svg>
