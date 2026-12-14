@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" role="img" aria-label="GeoTaskPro proof strip"><defs><linearGradient id="bg3" x1="0" x2="1"><stop offset="0" stop-color="#04150f"/><stop offset="1" stop-color="#0a1a2e"/></linearGradient></defs><style>
+.title{font:800 64px 'Segoe UI',Arial,sans-serif;fill:#fff;letter-spacing:1px}
+.sub{font:600 24px 'Segoe UI',Arial,sans-serif;fill:#9ff5d2}
+.small{font:600 17px 'Segoe UI',Arial,sans-serif;fill:#d8fff1}
+.tiny{font:600 14px 'Segoe UI',Arial,sans-serif;fill:#a7d8c9}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.rise{animation:rise 1s ease both}.d1{animation-delay:.25s}.d2{animation-delay:.5s}.d3{animation-delay:.8s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.pulse{transform-origin:center;transform-box:fill-box;animation:pulse 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><rect width="1200" height="150" fill="url(#bg3)"/><g><rect x="10" y="28" width="151" height="94" rx="18" fill="#0b2e24" stroke="#2ee6a8" stroke-width="1.6">
+<animate attributeName="stroke-opacity" values=".35;1;.35" dur="2.8s" begin="0.0s" repeatCount="indefinite"/></rect>
+<text x="86" y="70" text-anchor="middle" class="small">Kotlin</text>
+<text x="86" y="100" text-anchor="middle" class="tiny">2.0.21</text></g><g><rect x="181" y="28" width="151" height="94" rx="18" fill="#0b2e24" stroke="#2ee6a8" stroke-width="1.6">
+<animate attributeName="stroke-opacity" values=".35;1;.35" dur="2.8s" begin="0.35s" repeatCount="indefinite"/></rect>
+<text x="257" y="70" text-anchor="middle" class="small">Room</text>
+<text x="257" y="100" text-anchor="middle" class="tiny">2.6.1</text></g><g><rect x="353" y="28" width="151" height="94" rx="18" fill="#0b2e24" stroke="#2ee6a8" stroke-width="1.6">
+<animate attributeName="stroke-opacity" values=".35;1;.35" dur="2.8s" begin="0.7s" repeatCount="indefinite"/></rect>
+<text x="429" y="70" text-anchor="middle" class="small">Google Maps</text>
+<text x="429" y="100" text-anchor="middle" class="tiny">SDK 18.2</text></g><g><rect x="524" y="28" width="151" height="94" rx="18" fill="#0b2e24" stroke="#2ee6a8" stroke-width="1.6">
+<animate attributeName="stroke-opacity" values=".35;1;.35" dur="2.8s" begin="1.0499999999999998s" repeatCount="indefinite"/></rect>
+<text x="600" y="70" text-anchor="middle" class="small">🔔 Notify</text>
+<text x="600" y="100" text-anchor="middle" class="tiny">≤ 2,500 m</text></g><g><rect x="696" y="28" width="151" height="94" rx="18" fill="#0b2e24" stroke="#2ee6a8" stroke-width="1.6">
+<animate attributeName="stroke-opacity" values=".35;1;.35" dur="2.8s" begin="1.4s" repeatCount="indefinite"/></rect>
+<text x="771" y="70" text-anchor="middle" class="small">🔄 Re-arm</text>
+<text x="771" y="100" text-anchor="middle" class="tiny">> 3,000 m</text></g><g><rect x="867" y="28" width="151" height="94" rx="18" fill="#0b2e24" stroke="#2ee6a8" stroke-width="1.6">
+<animate attributeName="stroke-opacity" values=".35;1;.35" dur="2.8s" begin="1.75s" repeatCount="indefinite"/></rect>
+<text x="943" y="70" text-anchor="middle" class="small">🧪 Tests</text>
+<text x="943" y="100" text-anchor="middle" class="tiny">6 · every branch</text></g><g><rect x="1039" y="28" width="151" height="94" rx="18" fill="#0b2e24" stroke="#2ee6a8" stroke-width="1.6">
+<animate attributeName="stroke-opacity" values=".35;1;.35" dur="2.8s" begin="2.0999999999999996s" repeatCount="indefinite"/></rect>
+<text x="1114" y="70" text-anchor="middle" class="small">📲 APK</text>
+<text x="1114" y="100" text-anchor="middle" class="tiny">v1.0.0 · 6.7 MB</text></g></svg>
