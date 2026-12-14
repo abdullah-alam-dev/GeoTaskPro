@@ -1,12 +1,12 @@
 <p align="center">
   <a href="https://github.com/abdullah-alam-dev/GeoTaskPro/releases/latest">
-    <img src="docs/assets/card.svg" width="100%" alt="GeoTaskPro — reminders that know where you are. Download the APK"/>
+    <img src="docs/readme/hero-geofence.svg" width="100%" alt="GeoTaskPro animated hero: dark map, pharmacy pin dropping inside glowing 2,500 m notify and 3,000 m re-arm rings, your location dot travelling the route in, reminder card popping at 1,840 m"/>
   </a>
 </p>
 
 <div align="center">
 
-<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" width="110" alt="GeoTaskPro app icon"/>
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" width="96" alt="GeoTaskPro app icon"/>
 
 # 📍 GeoTaskPro
 
@@ -39,6 +39,8 @@ the moment you come within **2.5 km** of something you meant to do there.
 |:---:|:---:|:---:|:---:|:---:|
 | proximity alerts | hysteresis, zero spam | every branch of the rule | 883 lines, MVVM | tasks live in Room on-device |
 
+<img src="docs/readme/proof-strip.svg" width="100%" alt="GeoTaskPro proof strip: Kotlin 2.0.21, Room 2.6.1, Google Maps SDK 18.2, notify at or under 2,500 m, re-arm beyond 3,000 m, 6 tests, APK v1.0.0 6.7 MB"/>
+
 **[🚀 First 60 seconds](#-your-first-60-seconds) · [✨ Features](#-features) · [🧠 How it works](#-how-it-works) · [🧱 Architecture](#-architecture) · [🔧 Tech stack](#-tech-stack) · [🧪 Testing](#-testing) · [🚧 Limitations](#-honest-limitations) · [🧭 Roadmap](#-roadmap)**
 
 </div>
@@ -46,7 +48,7 @@ the moment you come within **2.5 km** of something you meant to do there.
 ---
 
 <div align="center">
-<img src="docs/readme/geofence.svg" alt="Animated geofence: pin drops, notify ring at 2,500 metres, re-arm ring beyond 3,000 metres, location dot arrives and the reminder bell pops" width="100%">
+<img src="docs/readme/phone-hysteresis.svg" width="100%" alt="GeoTaskPro animated phone: map with geofence rings, location dot entering the zone, reminder firing at 1,840 m, beside the hysteresis band — notify, quiet zone, re-arm"/>
 </div>
 
 ## 🚀 Your first 60 seconds
@@ -77,10 +79,6 @@ No account. No sign-up. No server. Your tasks never leave the phone.
 | 🛡️ | **Android 14-ready** | `foregroundServiceType="location"`, runtime permission handling for API 33/34, and graceful degradation when permissions are denied or revoked |
 
 ---
-
-<div align="center">
-<img src="docs/readme/hysteresis.svg" alt="Animated hysteresis diagram: notify at or under 2,500 metres, quiet zone, re-arm beyond 3,000 metres" width="100%">
-</div>
 
 ## 🧠 How it works
 
@@ -196,7 +194,8 @@ GeoTaskPro/
 ├── app/src/test/…/ReminderPolicyTest.kt  # 6 JVM unit tests, every branch
 ├── app/src/main/AndroidManifest.xml    # Permissions, Maps key placeholder, service declaration
 ├── .github/workflows/android.yml       # CI: test → build APK → upload artifact
-└── docs/assets/card.svg                # The hero banner above
+├── docs/assets/card.svg                # Original hero card
+└── docs/readme/*.svg                   # Animated hero, phone scene, proof strip, divider
 ```
 
 ---
