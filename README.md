@@ -18,7 +18,7 @@ the moment you come within **2.5 km** of something you meant to do there.
 
 > 📌 *Long-press the pharmacy on the map → “Pick up prescription” → close the app.*
 > *Two days later, passing through that neighbourhood:*
-> **🔔 Task Reminder — “Your pending task is about 1,840 m away.”**
+> **🔔 Task Reminder — “Your pending task is about 1840m away”**
 > *One tap flies the map straight to the pin.*
 
 [![Android CI](https://github.com/abdullah-alam-dev/GeoTaskPro/actions/workflows/android.yml/badge.svg)](https://github.com/abdullah-alam-dev/GeoTaskPro/actions/workflows/android.yml)
